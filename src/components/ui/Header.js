@@ -16,18 +16,24 @@ export const Header = () => {
                     <ul className="navbar-nav">
                         <li className="nav-item">
                             <NavLink className="nav-link" aria-current="page" to="/">Activos</NavLink>
+                        </li> 
+                        <li className="nav-item">
+                            <NavLink className="nav-link" to="/directores">Directores</NavLink>
                         </li>
                         <li className="nav-item">
                             <NavLink className="nav-link" to="/users">Usuarios</NavLink>
                         </li>
                         <li className="nav-item">
-                            <NavLink className="nav-link" to="/brands">Marcas</NavLink>
+                            <NavLink className="nav-link" to="/productoras">Productoras</NavLink>
                         </li>
                         <li className="nav-item">
-                            <NavLink className="nav-link" to="states">Estados</NavLink>
+                            <NavLink className="nav-link" to="/generos">Generos</NavLink>
                         </li>
                         <li className="nav-item">
-                            <NavLink className="nav-link" to="types">Tipos</NavLink>
+                            <NavLink className="nav-link" to="/states">Estados</NavLink>
+                        </li>
+                        <li className="nav-item">
+                            <NavLink className="nav-link" to="/types">Tipos</NavLink>
                         </li>
                     </ul>
                 </div>

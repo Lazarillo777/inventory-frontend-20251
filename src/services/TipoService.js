@@ -1,23 +1,23 @@
 import { axiosInstance } from '../helper/axios-config';
 
-const getTypes = () => {
-    return axiosInstance.get('equipment-type', {
+const getTipos = () => {
+    return axiosInstance.get('tipo', {
         header: {
             'Content-type': 'application/json'
         }
     });
 }
 
-const createType = (data) => {
-    return axiosInstance.post('equipment-type', data, {
+const createTipos = (data) => {
+    return axiosInstance.post('tipo', data, {
         header: {
             'Content-type': 'application/json'
         }
     });
 }
 
-const updateType = (equipmentTypeId, data) => {
-    return axiosInstance.put(`equipment-type/${equipmentTypeId}`, data, {
+const updateTipos = (data, tipoId) => {
+    return axiosInstance.put(`tipo/${tipoId}`, data, {
         header: {
             'Content-type': 'application/json'
         }
@@ -25,5 +25,5 @@ const updateType = (equipmentTypeId, data) => {
 }
 
 export {
-    getTypes, createType, updateType
+    getTipos, createTipos, updateTipos
 }

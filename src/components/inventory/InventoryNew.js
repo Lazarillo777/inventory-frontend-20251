@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { getBrands } from '../../services/brandService';
+import { getDirectores } from '../../services/directorService';
+import { getProductoras } from '../../services/productoraService';
+import { getGeneros } from '../../services/generoService';
 import { getStates } from '../../services/stateService';
-import { getTypes } from '../../services/typeService';
+import { getTipos } from '../../services/TipoService';
 import { getUsers } from '../../services/userService';
 import { createInventory } from '../../services/inventoryService';
 import Swal from 'sweetalert2';
@@ -10,12 +12,14 @@ import Swal from 'sweetalert2';
 export const InventoryNew = ({ handleOpenModal, listInventories }) => {
 
   const [ users, setUsers ] = useState([]);
-  const [ brands, setBrands ] = useState([]);
-  const [ types, setTypes ] = useState([]);
+  const [ directores, setDirectores ] = useState([]);
+  const [ productoras, setProductoras ] = useState([]);
+  const [ generos, setGeneros ] = useState([]);
+  const [ Tipos, setTipos ] = useState([]);
   const [ states, setStates ] = useState([]);
   const [ valoresForm, setValoresForm ] = useState([]);
   const { serial = '', model = '', description = '', color = '', 
-    photo = '', purchaseDate = '', price = '', user, brand, equipmentType, equipmentState } = valoresForm
+    photo = '', purchaseDate = '', price = '', user, productora, director, tipos, equipmentState } = valoresForm
 
   const listUsers = async () => {
     try {
@@ -33,10 +37,27 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
   }, []);
 
 
-  const listBrands = async () => {
+  const listDirectores = async () => {
     try {
-      const { data } = await getBrands();
-      setBrands(data);
+      const { data } = await getDirectores();
+      setDirectores(data);
+
+    } catch (error){
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    listDirectores();
+  }, []);
+  
+
+
+
+  const listProductoras = async () => {
+    try {
+      const { data } = await getProductoras();
+      setProductoras(data);
 
     } catch (error){
       console.log(error);
@@ -45,24 +66,38 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
   }
 
   useEffect(() => {
-    listBrands();
+    listProductoras();
   }, []);
 
 
-  const listTypes = async () => {
+  const listTipos = async () => {
     try {
-      const { data } = await getTypes();
-      setTypes(data);
+      const { data } = await getTipos();
+      setTipos(data);
 
     } catch (error){
       console.log(error);
-      
+
+    }
+  }
+  useEffect(() => {
+    listTipos();
+  }, []);
+
+    const listGeneros = async () => {
+    try {
+      const { data } = await getGeneros();
+      setGeneros(data);
+
+    } catch (error){
+      console.log(error);
     }
   }
 
   useEffect(() => {
-    listTypes();
+    listGeneros();
   }, []);
+
 
 
 
@@ -83,7 +118,7 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
 
 
 
-  const handleOnChange = ({ target }) => {
+  const handleOnChange = ({ target }) => {  // Manejo de cambios en el formulario
     const { name, value } = target;
     setValoresForm({ ...valoresForm, [name]: value });
   }
@@ -97,11 +132,17 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
       user: {
         _id: user
       },
-      brand: {
-        _id: brand
+      director: {
+        _id: directores
       },
-      equipmentType: {
-        _id: equipmentType
+      productora: {
+        _id: productora
+      },
+      genero: {
+        _id: generos
+      },
+      tipos: {
+        _id: tipos
       },
       equipmentState: {
         _id: equipmentState
@@ -112,7 +153,7 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
     try {
 
       Swal.fire({
-        allowOutsideClick: false,
+        allowOutsideClick: false, // Evita que se cierre al hacer clic fuera del modal
         text: 'Cargado...'
       });
       Swal.showLoading();
@@ -127,7 +168,7 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
     }
   }
 
-  return (
+  return (  // Formulario para crear un nuevo inventario
     <div className='sidebar'>
       <div className='container-fluid'>
         <div className='row'>
@@ -229,8 +270,8 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
                   required
                   name='user'
                   value={user}
-                  onChange={e => handleOnChange(e)}>
-                  <option value="">--SELECCIONE--</option>
+                  onChange={e => handleOnChange(e)}>  {/* Manejo de cambios en el select */}
+                  <option value="">--SELECCIONE--</option>  {/* Opción por defecto */}
                   {
                     users.map(({ _id, name }) => {
                       return <option key={_id} value={_id}>{name}</option>
@@ -244,32 +285,73 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
           <div className='row'>
             <div className='col'>
               <div className="mb-3">
-                <label className="form-label">Marca </label>
+                <label className="form-label">Productora </label>
                 <select className='form-select'
                   required
-                  name='brand'
-                  value={brand}
-                  onChange={e => handleOnChange(e)}>
+                  name='productora'
+                  value={productora}
+                  onChange={e => handleOnChange(e)}> {/* Manejo de cambios en el select */}
                   <option value="">--SELECCIONE--</option>
                   {
-                    brands.map(({ _id, name }) => {
+                    productoras.map(({ _id, name }) => {
                       return <option key={_id} value={_id}>{name}</option>
                     })
                   }
                 </select>
               </div>
             </div>
+            </div>
+            <div className='row'>
             <div className='col'>
               <div className="mb-3">
-                <label className="form-label">Tipo Equipo</label>
+                <label className="form-label">Director </label>
                 <select className='form-select'
                   required
-                  name='equipmentType'
-                  value={equipmentType}
+                  name='director'
+                  value={directores}
+                  onChange={e => handleOnChange(e)}> {/* Manejo de cambios en el select */}
+                  <option value="">--SELECCIONE--</option>
+                  {
+                    directores.map(({ _id, name }) => {
+                      return <option key={_id} value={_id}>{name}</option>
+                    })
+                  }
+                </select>
+              </div>
+            </div>
+            </div>
+
+            <div className='row'>
+            <div className='col'>
+              <div className="mb-3">
+                <label className="form-label">Genero </label>
+                <select className='form-select'
+                  required
+                  name='genero'
+                  value={generos}
+                  onChange={e => handleOnChange(e)}> {/* Manejo de cambios en el select */}
+                  <option value="">--SELECCIONE--</option>
+                  {
+                    generos.map(({ _id, name }) => {
+                      return <option key={_id} value={_id}>{name}</option>
+                    })
+                  }
+                </select>
+              </div>
+            </div>
+
+
+            <div className='col'>
+              <div className="mb-3">
+                <label className="form-label">Tipo</label>
+                <select className='form-select'
+                  required
+                  name='tipos'
+                  value={tipos}
                   onChange={e => handleOnChange(e)}>
                   <option value="">--SELECCIONE--</option>
                   {
-                    types.map(({ _id, name }) => {
+                    tipos.map(({ _id, name }) => {
                       return <option key={_id} value={_id}>{name}</option>
                     })
                   }
@@ -305,4 +387,3 @@ export const InventoryNew = ({ handleOpenModal, listInventories }) => {
     </div>
   )
 }
-

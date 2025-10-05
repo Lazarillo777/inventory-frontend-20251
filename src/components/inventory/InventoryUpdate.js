@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getInventoryForId, updateInventory } from '../../services/inventoryService';
-import { getBrands } from '../../services/brandService';
+import { getDirectores } from '../../services/directorService';
+import { getProductoras } from '../../services/productoraService';
 import { getStates } from '../../services/stateService';
-import { getTypes } from '../../services/typeService';
+import { getTipos } from '../../services/TipoService';
 import { getUsers } from '../../services/userService';
 import Swal from 'sweetalert2';
 
@@ -12,12 +13,13 @@ export const InventoryUpdate = () => {
   const { inventoryId = '' } = useParams();
   const [inventory, setInventory] = useState();
   const [ users, setUsers ] = useState([]);
-  const [ brands, setBrands ] = useState([]);
-  const [ types, setTypes ] = useState([]);
+  const [ directores, setDirectores, getDirectores ] = useState([]);
+  const [ productoras, setProductoras ] = useState([]);
+  const [ tipos, setTipos ] = useState([]);
   const [ states, setStates ] = useState([]);
   const [ valoresForm, setValoresForm ] = useState([]);
   const { serial = '', model = '', description = '', color = '', 
-    photo = '', purchaseDate = '', price = '', user, brand, equipmentType, equipmentState } = valoresForm
+    photo = '', purchaseDate = '', price = '', user, director, productora, equipmentType, equipmentState } = valoresForm
 
   
   const listUsers = async () => {
@@ -36,10 +38,10 @@ export const InventoryUpdate = () => {
     }, []);
   
   
-    const listBrands = async () => {
+    const listProductoras = async () => {
       try {
-        const { data } = await getBrands();
-        setBrands(data);
+        const { data } = await getProductoras();
+        setProductoras(data);
   
       } catch (error){
         console.log(error);
@@ -48,14 +50,30 @@ export const InventoryUpdate = () => {
     }
   
     useEffect(() => {
-      listBrands();
+      listProductoras();
     }, []);
-  
-  
-    const listTypes = async () => {
+
+
+    const listDirectores = async () => {
       try {
-        const { data } = await getTypes();
-        setTypes(data);
+        const { data } = await getDirectores();
+        setDirectores(data);
+
+      } catch (error){
+        console.log(error);
+
+      }
+    }
+
+    useEffect(() => {
+      listDirectores();
+    }, []);
+
+
+    const listTipos = async () => {
+      try {
+        const { data } = await setTipos();
+        setTipos(data);
   
       } catch (error){
         console.log(error);
@@ -64,7 +82,7 @@ export const InventoryUpdate = () => {
     }
   
     useEffect(() => {
-      listTypes();
+      listTipos();
     }, []);
   
   
@@ -112,7 +130,9 @@ export const InventoryUpdate = () => {
         purchaseDate: inventory.purchaseDate,
         price: inventory.price,
         user: inventory.user,
-        brand: inventory.brand,
+        productora: inventory.productora,
+        director: inventory.director,
+        genero: inventory.genero,
         equipmentType: inventory.equipmentType,
         equipmentState: inventory.equipmentState 
       });
@@ -134,8 +154,11 @@ export const InventoryUpdate = () => {
       user: {
         _id: user
       },
-      brand: {
-        _id: brand
+      director: {
+        _id: director
+      },
+      productora: {
+        _id: productora
       },
       equipmentType: {
         _id: equipmentType
@@ -277,15 +300,15 @@ export const InventoryUpdate = () => {
                 <div className='row'>
                   <div className='col'>
                     <div className="mb-3">
-                      <label className="form-label">Marca </label>
+                      <label className="form-label">Productora </label>
                       <select className='form-select'
                         required
-                        name='brand'
-                        value={brand}
+                        name='productora'
+                        value={productora}
                         onChange={e => handleOnChange(e)}>
                         <option value="">--SELECCIONE--</option>
                         {
-                          brands.map(({ _id, name }) => {
+                          productoras.map(({ _id, name }) => {
                             return <option key={_id} value={_id}>{name}</option>
                           })
                         }
@@ -302,7 +325,79 @@ export const InventoryUpdate = () => {
                         onChange={e => handleOnChange(e)}>
                         <option value="">--SELECCIONE--</option>
                         {
-                          types.map(({ _id, name }) => {
+                          tipos.map(({ _id, name }) => {
+                            return <option key={_id} value={_id}>{name}</option>
+                          })
+                        }
+                      </select>
+                    </div>
+                  </div>
+                  <div className='col'>
+                    <div className="mb-3">
+                      <label className="form-label">Estado Equipo</label>
+                      <select className='form-select'
+                        required
+                        name='equipmentState'
+                        value={equipmentState}
+                        onChange={e => handleOnChange(e)}>
+                        <option value="">--SELECCIONE--</option>
+                        {
+                          states.map(({ _id, name }) => {
+                            return <option key={_id} value={_id}>{name}</option>
+                          })
+                        }
+                      </select>
+                    </div>
+                  </div>
+                  <div className='col'>
+                    <div className="mb-3">
+                      <label className="form-label">Director </label>
+                      <select className='form-select'
+                        required
+                        name='director'
+                        value={director}
+                        onChange={e => handleOnChange(e)}>
+                        <option value="">--SELECCIONE--</option>
+                        {
+                          directores.map(({ _id, name }) => {
+                            return <option key={_id} value={_id}>{name}</option>
+                          })
+                        }
+                      </select>
+                    </div>
+                  </div>
+                  </div>
+
+
+                <div className='row'>
+                  <div className='col'>
+                    <div className="mb-3">
+                      <label className="form-label">Productora </label>
+                      <select className='form-select'
+                        required
+                        name='productora'
+                        value={productora}
+                        onChange={e => handleOnChange(e)}>
+                        <option value="">--SELECCIONE--</option>
+                        {
+                          productoras.map(({ _id, name }) => {
+                            return <option key={_id} value={_id}>{name}</option>
+                          })
+                        }
+                      </select>
+                    </div>
+                  </div>
+                  <div className='col'>
+                    <div className="mb-3">
+                      <label className="form-label">Tipo</label>
+                      <select className='form-select'
+                        required
+                        name='equipmentType'
+                        value={equipmentType}
+                        onChange={e => handleOnChange(e)}>
+                        <option value="">--SELECCIONE--</option>
+                        {
+                          tipos.map(({ _id, name }) => {
                             return <option key={_id} value={_id}>{name}</option>
                           })
                         }
