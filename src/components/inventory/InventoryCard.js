@@ -13,7 +13,10 @@ export const InventoryCard = (props) => {
                 <h5 className="card-title">Características</h5>
                 <hr/>
                 <p className="card-text">{`Serial: ${inventory.serial}`}</p>
-                <p className="card-text">{`Marca: ${inventory.brand.name}`}</p>
+                <p className="card-text">{`Productora: ${inventory.productora.name}`}</p>
+                <p className="card-text">{`Director: ${inventory.director.name}`}</p>
+                <p className="card-text">{`Género: ${inventory.genero.name}`}</p>
+                <p className="card-text">{`Tipo: ${inventory.type.name}`}</p>
                 <p className="card-text">{`Descripción: ${inventory.description}`}</p>
                 <p className="card-text">{`Precio: ${inventory.price}`}</p>
                 <p className="card-text">{`Usuario: ${inventory.user.name}`}</p>

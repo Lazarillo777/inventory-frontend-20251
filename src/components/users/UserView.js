@@ -1,13 +1,3 @@
-/*import React from 'react'
-
-export const UserView = () => {
-  return (
-    <div>
-      UserView
-    </div>
-  )
-}*/
-
 import React, { useState, useEffect } from 'react';
 import { createUser, getUser, getUsers, updateUser } from '../../services/userService'; 
 // get obtener, post crear, put actualizar, delete eliminar

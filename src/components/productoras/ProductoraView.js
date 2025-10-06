@@ -8,7 +8,7 @@ const moment = require('moment');
 export const ProductoraView = () => {
 
   const [ valuesForm, setValuesForm ] = useState({});
-  const [ productoras, setProductoras, getProductoras ] = useState([]);
+  const [ productoras, setProductoras ] = useState([]);
   const { name = '', state = '' } = valuesForm;
   const [ productoraSelect, setProductoraSelect ] = useState(null);
   const { createProductoras, createdAt = '', updatedAt = '', slogan = '', description = '' } = valuesForm;
